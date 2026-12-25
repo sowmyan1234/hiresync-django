@@ -1,0 +1,21 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<h1>Received Applications</h1>
+{% for app in apps %}
+<div class="card">
+<h2>{{ app.job.title }}</h2>
+<p><b>Applicant:</b> {{ app.applicant.username }}</p>
+<p><b>Company:</b> {{ app.job.company }}</p>
+<p><b>Current Status:</b> {{ app.status }}</p>
+<p><b>Applied on:</b> {{ app.applied_at|date:"d M Y" }}</p>
+<form method="post" style="display:inline;">
+{% csrf_token %}
+<input type="hidden" name="app_id" value="{{ app.id }}">
+<button name="status" value="Shortlisted" style="background:green;">Shortlist</button>
+<button name="status" value="Rejected" style="background:red;">Reject</button>
+</form>
+</div>
+{% empty %}
+<div class="card">No applications received yet.</div>
+{% endfor %}
+{% endblock %}

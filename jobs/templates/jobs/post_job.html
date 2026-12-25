@@ -1,0 +1,15 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<div class="card" style="max-width:600px;margin:auto;">
+<h1>{% if job %}Edit Job{% else %}Post a Job{% endif %}</h1>
+<form method="post">
+{% csrf_token %}
+<input name="title" value="{{ job.title }}" placeholder="Job Title" required>
+<input name="company" value="{{ job.company }}" placeholder="Company" required>
+<input name="location" value="{{ job.location }}" placeholder="Location" required>
+<input name="salary" value="{{ job.salary }}" placeholder="Salary" required>
+<textarea name="description" placeholder="Description" rows="5" required>{{ job.description }}</textarea>
+<button type="submit" style="width:100%;">{% if job %}Update Job{% else %}Post Job{% endif %}</button>
+</form>
+</div>
+{% endblock %}

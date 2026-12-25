@@ -1,0 +1,31 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<h1>Find Your Dream Job</h1>
+<form method="get" style="display:flex;gap:10px;margin-bottom:20px;">
+<input type="text" name="q" value="{{ query }}" placeholder="Search by title, company or location">
+<button type="submit">Search</button>
+</form>
+
+{% for job in jobs %}
+<div class="card">
+<h2><a href="{% url 'job_detail' job.id %}" style="color:#1e3a8a;text-decoration:none;">{{ job.title }}</a></h2>
+<p><b>{{ job.company }}</b> | {{ job.location }} | {{ job.salary }}</p>
+<p>{{ job.description }}</p>
+{% if user.is_authenticated and job.recruiter == user %}
+<a class="btn" href="{% url 'edit_job' job.id %}">Edit</a>
+<form method="post" action="{% url 'delete_job' job.id %}" style="display:inline;" onsubmit="return confirm('Delete this job?')">
+{% csrf_token %}
+<button type="submit" style="background:red;">Delete</button>
+</form>
+{% elif job.id in applied_ids %}
+<span class="btn" style="background:gray;">Applied ✓</span>
+{% elif user.is_authenticated %}
+<a class="btn" href="{% url 'apply_job' job.id %}" style="background:green;">Apply</a>
+{% else %}
+<a class="btn" href="{% url 'login' %}" style="background:green;">Login to Apply</a>
+{% endif %}
+</div>
+{% empty %}
+<div class="card">No jobs found.</div>
+{% endfor %}
+{% endblock %}

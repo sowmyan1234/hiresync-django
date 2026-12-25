@@ -1,0 +1,15 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<h1>My Applications</h1>
+{% for app in applications %}
+<div class="card">
+<h2>{{ app.job.title }}</h2>
+<p><b>Company:</b> {{ app.job.company }}</p>
+<p><b>Location:</b> {{ app.job.location }}</p>
+<p><b>Status:</b> <span class="btn" style="background:#f59e0b;padding:5px 12px;">{{ app.status }}</span></p>
+<p><b>Applied on:</b> {{ app.applied_at|date:"d M Y" }}</p>
+</div>
+{% empty %}
+<div class="card">You have not applied to any job yet.</div>
+{% endfor %}
+{% endblock %}

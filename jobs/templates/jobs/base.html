@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HireSync</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f4f6fb;color:#222}
+nav{background:#1e3a8a;color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:15px}
+.logo{font-size:24px;font-weight:bold;margin:0}
+.container{max-width:1000px;margin:30px auto;padding:0 15px}
+.card{background:white;padding:20px;margin-bottom:15px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+button,.btn{background:#2563eb;color:white;padding:10px 18px;border:none;border-radius:8px;text-decoration:none;cursor:pointer;display:inline-block}
+</style>
+</head>
+<body>
+<nav>
+<a class="logo" href="{% url 'home' %}">HireSync</a>
+<div>
+<a href="{% url 'home' %}">Home</a>
+{% if user.is_authenticated %}
+<a href="{% url 'post_job' %}">Post Job</a>
+<a href="{% url 'my_applications' %}">My Applications</a>
+<a href="{% url 'received_applications' %}">Received</a>
+<a href="{% url 'logout' %}">Logout ({{ user.username }})</a>
+{% else %}
+<a href="{% url 'login' %}">Login</a>
+<a href="{% url 'register' %}">Register</a>
+{% endif %}
+</div>
+</nav>
+<div class="container">
+{% block content %}{% endblock %}
+</div>
+</body>
+</html>
